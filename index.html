@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previsão do Tempo - Open-Meteo API</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header>
+            <h1>🌤️ Previsão do Tempo</h1>
+            <p>Descubra o clima da sua cidade</p>
+        </header>
+
+        <!-- Seção de Busca -->
+        <section class="search-section">
+            <form id="searchForm">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Digite o nome da cidade..." 
+                    required
+                >
+                <button type="submit" class="btn-search">Buscar</button>
+            </form>
+            <!-- Indicador de carregamento -->
+            <div id="loading" class="loading hidden">
+                <p>Carregando dados...</p>
+            </div>
+            <!-- Mensagem de erro -->
+            <div id="errorMessage" class="error-message hidden"></div>
+        </section>
+
+        <!-- Seção de Resultados -->
+        <section id="weatherSection" class="weather-section hidden">
+            <!-- Informações Principais -->
+            <div class="weather-header">
+                <h2 id="cityName"></h2>
+                <p id="temperature" class="temperature"></p>
+                <p id="weatherCondition" class="weather-condition"></p>
+                <div id="weatherIcon" class="weather-icon">🌤️</div>
+            </div>
+
+            <!-- Detalhes do Clima -->
+            <div class="weather-details">
+                <div class="detail-card">
+                    <label>Sensação Térmica</label>
+                    <p id="feelsLike" class="value"></p>
+                </div>
+                <div class="detail-card">
+                    <label>Umidade</label>
+                    <p id="humidity" class="value"></p>
+                </div>
+                <div class="detail-card">
+                    <label>Velocidade do Vento</label>
+                    <p id="windSpeed" class="value"></p>
+                </div>
+                <div class="detail-card">
+                    <label>Índice UV</label>
+                    <p id="uvIndex" class="value"></p>
+                </div>
+            </div>
+
+            <!-- Informações Adicionais -->
+            <div class="additional-info">
+                <p id="sunrise"></p>
+                <p id="sunset"></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
