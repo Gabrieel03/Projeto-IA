@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previsão do Tempo - Open-Meteo</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Background animado -->
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Alternar modo escuro">
+        <span class="theme-icon">🌙</span>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <div class="header-content">
+                <div class="weather-icon-main">
+                    <span>🌤️</span>
+                </div>
+                <div class="header-text">
+                    <h1>Previsão do Tempo</h1>
+                    <p class="subtitle">Consulte o clima de qualquer cidade no mundo</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Seção de Busca -->
+        <section class="search-section">
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <div class="search-icon">🔍</div>
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        class="city-input" 
+                        placeholder="Digite o nome da cidade..." 
+                        aria-label="Campo para inserir o nome da cidade"
+                        autocomplete="off"
+                    >
+                    <div class="input-validation" id="inputValidation"></div>
+                    <button id="searchBtn" class="search-btn" aria-label="Buscar clima">
+                        <span class="btn-text">Buscar</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </div>
+                <!-- Sugestões de autocomplete -->
+                <div id="suggestions" class="suggestions-dropdown hidden"></div>
+            </div>
+
+            <!-- Elemento para exibir loading -->
+            <div id="loading" class="loading hidden">
+                <div class="loader-container">
+                    <div class="loader">
+                        <div class="loader-circle"></div>
+                        <div class="loader-circle"></div>
+                        <div class="loader-circle"></div>
+                    </div>
+                    <p>Carregando dados climáticos...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Resultados -->
+        <section id="resultSection" class="result-section hidden">
+            <!-- Card Principal de Temperatura -->
+            <div class="weather-card main-weather-card">
+                <div class="card-bg"></div>
+
+                <div class="weather-header">
+                    <div class="location-info">
+                        <h2 id="cityName" class="city-name">---</h2>
+                        <p id="countryName" class="country-name">---</p>
+                    </div>
+                    <div class="weather-icon-large" id="weatherIcon">🌤️</div>
+                </div>
+
+                <div class="temperature-section">
+                    <span id="temperature" class="temperature">--</span>
+                    <span class="unit">°C</span>
+                </div>
+
+                <div class="weather-condition-section">
+                    <p id="weatherDescription" class="description">---</p>
+                    <p id="feelsLike" class="feels-like">---</p>
+                </div>
+            </div>
+
+            <!-- Cards de Detalhes em Grid -->
+            <div class="weather-details-grid">
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <span class="detail-icon">💧</span>
+                        <span class="detail-label">Umidade</span>
+                    </div>
+                    <span id="humidity" class="detail-value">--</span>
+                    <div class="detail-chart" id="humidityChart"></div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <span class="detail-icon">💨</span>
+                        <span class="detail-label">Vento</span>
+                    </div>
+                    <span id="windSpeed" class="detail-value">--</span>
+                    <div class="detail-chart" id="windChart"></div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <span class="detail-icon">🔽</span>
+                        <span class="detail-label">Pressão</span>
+                    </div>
+                    <span id="pressure" class="detail-value">--</span>
+                    <div class="detail-chart" id="pressureChart"></div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <span class="detail-icon">☀️</span>
+                        <span class="detail-label">Índice UV</span>
+                    </div>
+                    <span id="uvIndex" class="detail-value">--</span>
+                    <div class="uv-gauge" id="uvGauge"></div>
+                </div>
+            </div>
+
+            <!-- Última atualização -->
+            <p id="lastUpdate" class="last-update">⏰ Última atualização: ---</p>
+        </section>
+
+        <!-- Seção de Sugestões -->
+        <section id="suggestionsSection" class="suggestions-section">
+            <h3 class="suggestions-title">🌍 Explorar Cidades</h3>
+            <div class="suggestions-list">
+                <button class="suggestion-btn" data-city="São Paulo">
+                    <span class="city-emoji">🇧🇷</span>
+                    <span>São Paulo</span>
+                </button>
+                <button class="suggestion-btn" data-city="Rio de Janeiro">
+                    <span class="city-emoji">🏖️</span>
+                    <span>Rio de Janeiro</span>
+                </button>
+                <button class="suggestion-btn" data-city="New York">
+                    <span class="city-emoji">🗽</span>
+                    <span>Nova York</span>
+                </button>
+                <button class="suggestion-btn" data-city="Londres">
+                    <span class="city-emoji">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+                    <span>Londres</span>
+                </button>
+                <button class="suggestion-btn" data-city="Tóquio">
+                    <span class="city-emoji">🗾</span>
+                    <span>Tóquio</span>
+                </button>
+                <button class="suggestion-btn" data-city="Paris">
+                    <span class="city-emoji">🗼</span>
+                    <span>Paris</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Desenvolvido com ❤️ | Dados fornecidos por Open-Meteo</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
